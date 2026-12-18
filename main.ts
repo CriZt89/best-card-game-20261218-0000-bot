@@ -47,21 +47,13 @@ async function main(): Promise<void> {
   const gameFiles = listFiles(join(root, "game")).map((name) => `game/${name}`);
 
   const caps = {
-    text_max_bytes: 8192,
-    screenshot_max_bytes: 262144,
-    screenshots_max_bytes: 262144,
-    total_max_bytes: 262144,
-    max_bytes: 262144,
-    min_screenshots: 3,
-    max_screenshots: 4,
-    screenshot_min_count: 3,
-    screenshot_max_count: 4,
-    long_side_max: 1280,
-    short_side_min: 480,
-    max_long_side: 1280,
-    min_short_side: 480,
+    text_max_bytes: 163840,
+    screenshots: { max: 4, max_bytes: 262144 },
+    game_max_files: 993,
+    game_max_bytes: 50331648,
+    game_path_max_bytes: 1000,
   };
-  const dossier = await buildDossier(root, caps as never);
+  const dossier = await buildDossier(outDir, caps as never);
   if (typeof dossier === "string" || dossier instanceof Uint8Array) {
     writeFileSync(join(outDir, "dossier.json"), dossier as never);
   } else {
